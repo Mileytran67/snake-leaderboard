@@ -29,7 +29,7 @@ function saveData(data) {
 // ROOT ROUTE (FIX "Cannot GET /")
 // --------------------
 app.get("/", (req, res) => {
-  res.send("Snake Leaderboard Server is Running 🚀");
+  res.send("Snake Leaderboard Server is Running");
 });
 
 // --------------------
