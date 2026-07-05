@@ -14,8 +14,8 @@ const FILE = "./leaderboard.json";
 // --------------------
 function loadData() {
   if (!fs.existsSync(FILE)) return [];
-  const data = fs.readFileSync(FILE);
-  return JSON.parse(data);
+  const data = fs.readFileSync(FILE, "utf8");
+  return JSON.parse(data || "[]");
 }
 
 // --------------------
@@ -24,6 +24,13 @@ function loadData() {
 function saveData(data) {
   fs.writeFileSync(FILE, JSON.stringify(data, null, 2));
 }
+
+// --------------------
+// ROOT ROUTE (FIX "Cannot GET /")
+// --------------------
+app.get("/", (req, res) => {
+  res.send("Snake Leaderboard Server is Running 🚀");
+});
 
 // --------------------
 // AUTH (Arduino only)
@@ -74,8 +81,10 @@ app.get("/leaderboard", (req, res) => {
 });
 
 // --------------------
-// START SERVER
+// START SERVER (RENDER FIX)
 // --------------------
-app.listen(3000, () => {
-  console.log("SERVER RUNNING http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log("SERVER RUNNING ON PORT " + PORT);
 });
